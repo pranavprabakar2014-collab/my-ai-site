@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pranav Prabakar Chatbox</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: red;
+    color: white;
+    text-align: center;
+}
+
+h1 { padding: 20px; }
+
+#result {
+    padding: 20px;
+    min-height: 300px;
+    text-align: left;
+}
+
+#searchBox {
+    position: fixed;
+    bottom: 20px;
+    width: 100%;
+}
+
+input {
+    width: 60%;
+    padding: 12px;
+    border-radius: 20px;
+    border: none;
+}
+
+button {
+    padding: 12px;
+    border-radius: 20px;
+    border: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Pranav Prabakar Chatbox</h1>
+
+<div id="result"></div>
+
+<div id="searchBox">
+    <input id="query" placeholder="Ask something...">
+    <button onclick="send()">Send</button>
+</div>
+
+<script>
+async function send() {
+    let query = document.getElementById("query").value;
+    if (!query) return;
+
+    document.getElementById("result").innerHTML += `<p><b>You:</b> ${query}</p>`;
+    document.getElementById("query").value = "";
+
+    let res = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: query })
+    });
+
+    let data = await res.json();
+
+    document.getElementById("result").innerHTML += `<p><b>AI:</b> ${data.reply}</p>`;
+}
+</script>
+
+</body>
+</html>
